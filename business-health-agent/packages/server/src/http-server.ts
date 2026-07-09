@@ -8,6 +8,7 @@ import {
   getDecisionLog,
   getMarketingPerformance,
   getSupportTickets,
+  listBusinesses,
   logDecision,
 } from "./logic.js";
 
@@ -36,6 +37,13 @@ function asyncHandler(
     handler(req, res, next).catch(next);
   };
 }
+
+app.get(
+  "/api/businesses",
+  asyncHandler(async (_req, res) => {
+    res.json(listBusinesses());
+  })
+);
 
 app.get(
   "/api/businesses/:id/summary",
