@@ -1,3 +1,4 @@
+import { config } from "./config";
 import type {
   BusinessSummary,
   DashboardData,
@@ -6,11 +7,8 @@ import type {
   SupportTicket,
 } from "./types";
 
-const API_BASE = "http://localhost:4000";
-export const BUSINESS_NAME = "PrepPath";
-
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, init);
+  const response = await fetch(`${config.apiBaseUrl}${path}`, init);
 
   if (!response.ok) {
     const body = (await response.json().catch(() => ({}))) as { error?: string };
@@ -22,10 +20,10 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 export async function getPrepPathId(): Promise<number> {
   const businesses = await apiFetch<{ id: number; name: string }[]>("/api/businesses");
-  const business = businesses.find((b) => b.name === BUSINESS_NAME);
+  const business = businesses.find((b) => b.name === config.businessName);
 
   if (!business) {
-    throw new Error(`${BUSINESS_NAME} not found. Run npm run seed and npm run http.`);
+    throw new Error(`${config.businessName} not found. Run npm run seed and npm run http.`);
   }
 
   return business.id;

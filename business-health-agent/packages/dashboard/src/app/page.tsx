@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AskBox } from "@/components/ask-box";
+import { DashboardShell } from "@/components/dashboard-shell";
 import { DecisionTimeline } from "@/components/decision-timeline";
 import { Header } from "@/components/header";
 import { MetricCards } from "@/components/metric-cards";
-import { Sidebar } from "@/components/sidebar";
 import { WeeklyBriefingCard } from "@/components/weekly-briefing";
 import {
   askQuestion,
@@ -21,6 +21,7 @@ export default function DashboardPage() {
   const [briefing, setBriefing] = useState("");
   const [loading, setLoading] = useState(true);
   const [briefingLoading, setBriefingLoading] = useState(false);
+  const [briefingError, setBriefingError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const loadDashboard = useCallback(async () => {
@@ -47,11 +48,12 @@ export default function DashboardPage() {
   async function handleRefreshBriefing() {
     if (!businessId) return;
     setBriefingLoading(true);
+    setBriefingError(null);
     try {
       const updated = await fetchBriefing(businessId);
       setBriefing(updated);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to refresh briefing");
+      setBriefingError(err instanceof Error ? err.message : "Failed to refresh briefing");
     } finally {
       setBriefingLoading(false);
     }
@@ -64,23 +66,21 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen">
-        <Sidebar />
-        <main className="flex flex-1 items-center justify-center">
+      <DashboardShell>
+        <div className="flex h-full items-center justify-center px-8 py-8">
           <div className="text-center">
             <div className="mx-auto h-8 w-8 animate-spin-slow rounded-full border-2 border-brand/20 border-t-brand" />
             <p className="mt-4 text-sm text-muted">Loading dashboard…</p>
           </div>
-        </main>
-      </div>
+        </div>
+      </DashboardShell>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen">
-        <Sidebar />
-        <main className="flex flex-1 items-center justify-center p-8">
+      <DashboardShell>
+        <div className="flex h-full items-center justify-center p-8">
           <div className="max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
             <p className="text-lg font-semibold text-ink">Could not connect</p>
             <p className="mt-2 text-sm text-muted">
@@ -97,21 +97,21 @@ export default function DashboardPage() {
               Retry
             </button>
           </div>
-        </main>
-      </div>
+        </div>
+      </DashboardShell>
     );
   }
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-y-auto px-8 py-8 lg:px-12">
+    <DashboardShell>
+      <div className="px-8 py-8 lg:px-12">
         <Header summary={data.summary} />
 
         <div className="space-y-6">
           <WeeklyBriefingCard
             briefing={briefing}
             loading={briefingLoading}
+            error={briefingError}
             onRefresh={handleRefreshBriefing}
           />
 
@@ -126,7 +126,7 @@ export default function DashboardPage() {
             <AskBox onAsk={handleAsk} />
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </DashboardShell>
   );
 }

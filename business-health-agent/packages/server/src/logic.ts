@@ -1,8 +1,7 @@
 import OpenAI from "openai";
 import "./env.js";
+import { config } from "./config.js";
 import { openDatabase } from "./db/index.js";
-
-const MODEL = "gpt-4o";
 
 export interface BusinessSummary {
   id: number;
@@ -58,11 +57,10 @@ export interface BusinessContext {
 }
 
 function getClient(): OpenAI {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
+  if (!config.openaiApiKey) {
     throw new Error("OPENAI_API_KEY environment variable is required");
   }
-  return new OpenAI({ apiKey });
+  return new OpenAI({ apiKey: config.openaiApiKey });
 }
 
 export function getBusinessSummary(businessId: number): BusinessSummary {
@@ -193,7 +191,7 @@ export async function generateWeeklyBriefing(businessId: number): Promise<string
   const client = getClient();
 
   const response = await client.chat.completions.create({
-    model: MODEL,
+    model: config.openaiModel,
     max_tokens: 512,
     messages: [
       {
@@ -229,7 +227,7 @@ export async function askQuestion(
   const client = getClient();
 
   const response = await client.chat.completions.create({
-    model: MODEL,
+    model: config.openaiModel,
     max_tokens: 512,
     messages: [
       {

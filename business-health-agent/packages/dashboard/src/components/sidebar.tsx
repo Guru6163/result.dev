@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 
 const navItems = [
   { label: "Overview", active: true, icon: "grid" },
@@ -52,12 +53,26 @@ function NavIcon({ type }: { type: string }) {
 
 export function Sidebar() {
   return (
-    <aside className="flex h-screen w-56 shrink-0 flex-col border-r border-black/5 bg-white px-4 py-6">
-      <div className="mb-10 flex items-center gap-2 px-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">
-          R
+    <aside className="flex h-full w-56 shrink-0 flex-col border-r border-black/5 bg-white px-4 py-6">
+      <div className="mb-10 px-2">
+        <div className="flex items-center gap-2.5">
+          <Image
+            src="/result-icon.png"
+            alt="Result"
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0"
+            priority
+          />
+          <Image
+            src="/result-wordmark-dark.svg"
+            alt="result.dev"
+            width={88}
+            height={14}
+            className="h-3.5 w-auto"
+            priority
+          />
         </div>
-        <span className="text-sm font-semibold text-ink">Result</span>
       </div>
 
       <nav className="flex flex-1 flex-col gap-1">

@@ -3,10 +3,11 @@
 interface WeeklyBriefingProps {
   briefing: string;
   loading: boolean;
+  error: string | null;
   onRefresh: () => void;
 }
 
-export function WeeklyBriefingCard({ briefing, loading, onRefresh }: WeeklyBriefingProps) {
+export function WeeklyBriefingCard({ briefing, loading, error, onRefresh }: WeeklyBriefingProps) {
   return (
     <section className="rounded-3xl bg-brand-light p-6 shadow-sm">
       <div className="flex items-start justify-between gap-4">
@@ -50,6 +51,9 @@ export function WeeklyBriefingCard({ briefing, loading, onRefresh }: WeeklyBrief
       </div>
 
       <div className="mt-5 rounded-2xl bg-white/70 p-5">
+        {error && (
+          <p className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-danger">{error}</p>
+        )}
         {loading && !briefing ? (
           <div className="space-y-3">
             <div className="h-3 w-full animate-pulse rounded bg-black/5" />

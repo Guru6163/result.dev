@@ -1,12 +1,11 @@
 import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { config } from "../config.js";
 import { initializeSchema } from "./schema.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, "..", "..", "data");
-const DB_PATH = path.join(DATA_DIR, "business-health.db");
+const DATA_DIR = path.dirname(config.databasePath);
+const DB_PATH = config.databasePath;
 
 export function openDatabase(): Database.Database {
   fs.mkdirSync(DATA_DIR, { recursive: true });

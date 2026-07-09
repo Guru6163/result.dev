@@ -1,5 +1,5 @@
-const API_BASE = "http://localhost:4000";
-export const BUSINESS_NAME = "PrepPath";
+import "./env.js";
+import { config } from "./config.js";
 
 export interface BusinessSummary {
   id: number;
@@ -31,7 +31,7 @@ export interface Decision {
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, init);
+  const response = await fetch(`${config.apiBaseUrl}${path}`, init);
 
   if (!response.ok) {
     const body = (await response.json().catch(() => ({}))) as { error?: string };
@@ -49,11 +49,11 @@ export async function getPrepPathId(): Promise<number> {
   }
 
   const businesses = await apiFetch<{ id: number; name: string }[]>("/api/businesses");
-  const business = businesses.find((b) => b.name === BUSINESS_NAME);
+  const business = businesses.find((b) => b.name === config.businessName);
 
   if (!business) {
     throw new Error(
-      `${BUSINESS_NAME} not found. Run "npm run seed" and ensure the HTTP server is running.`
+      `${config.businessName} not found. Run "npm run seed" and ensure the HTTP server is running.`
     );
   }
 

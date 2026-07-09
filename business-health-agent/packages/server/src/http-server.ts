@@ -1,6 +1,7 @@
 import "./env.js";
 import cors from "cors";
 import express from "express";
+import { config } from "./config.js";
 import {
   askQuestion,
   generateWeeklyBriefing,
@@ -12,10 +13,13 @@ import {
   logDecision,
 } from "./logic.js";
 
-const PORT = 4000;
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: config.corsOrigin,
+  })
+);
 app.use(express.json());
 
 function parseBusinessId(raw: string): number {
@@ -37,6 +41,10 @@ function asyncHandler(
     handler(req, res, next).catch(next);
   };
 }
+
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true });
+});
 
 app.get(
   "/api/businesses",
@@ -134,11 +142,16 @@ app.use(
       return;
     }
 
+    if (err.message.includes("OPENAI_API_KEY")) {
+      res.status(503).json({ error: err.message });
+      return;
+    }
+
     console.error(err);
-    res.status(500).json({ error: "Internal server error" });
+    res.status(500).json({ error: err.message || "Internal server error" });
   }
 );
 
-app.listen(PORT, () => {
-  console.error(`HTTP API listening on http://localhost:${PORT}`);
+app.listen(config.port, () => {
+  console.error(`HTTP API listening on http://localhost:${config.port}`);
 });
