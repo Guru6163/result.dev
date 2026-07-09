@@ -1,0 +1,6 @@
+{
+  "name": "@business-health-agent/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CLI tool for the Business Health Agent"
+}

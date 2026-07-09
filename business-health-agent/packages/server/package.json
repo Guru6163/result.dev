@@ -1,0 +1,19 @@
+{
+  "name": "@business-health-agent/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Database, business logic, MCP server, and HTTP API",
+  "scripts": {
+    "seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.9.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

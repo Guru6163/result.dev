@@ -1,0 +1,6 @@
+{
+  "name": "@business-health-agent/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Next.js dashboard for the Business Health Agent"
+}

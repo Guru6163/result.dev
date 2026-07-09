@@ -1,0 +1,11 @@
+{
+  "name": "business-health-agent",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "seed": "npm run seed --workspace=packages/server"
+  }
+}
