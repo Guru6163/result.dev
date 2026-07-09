@@ -6,6 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "seed": "npm run seed --workspace=packages/server"
+    "seed": "npm run seed --workspace=packages/server",
+    "test": "npm run test --workspace=packages/server"
   }
 }
