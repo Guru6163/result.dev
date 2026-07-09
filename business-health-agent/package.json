@@ -8,6 +8,7 @@
   "scripts": {
     "seed": "npm run seed --workspace=packages/server",
     "test": "npm run test --workspace=packages/server",
-    "mcp": "npm run mcp --workspace=packages/server"
+    "mcp": "npm run mcp --workspace=packages/server",
+    "http": "npm run http --workspace=packages/server"
   }
 }
