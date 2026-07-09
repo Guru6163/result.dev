@@ -131,6 +131,50 @@ export function getDecisionLog(businessId: number): Decision[] {
   }
 }
 
+export function logDecision(businessId: number, description: string): Decision {
+  getBusinessSummary(businessId);
+
+  const db = openDatabase();
+  try {
+    const date = new Date().toISOString().slice(0, 10);
+    const { lastInsertRowid } = db
+      .prepare(
+        "INSERT INTO decisions (business_id, date, description, outcome, status) VALUES (?, ?, ?, NULL, 'pending')"
+      )
+      .run(businessId, date, description);
+
+    return db
+      .prepare("SELECT * FROM decisions WHERE id = ?")
+      .get(lastInsertRowid) as Decision;
+  } finally {
+    db.close();
+  }
+}
+
+export function listBusinesses(): Pick<BusinessSummary, "id" | "name">[] {
+  const db = openDatabase();
+  try {
+    return db
+      .prepare("SELECT id, name FROM businesses ORDER BY id")
+      .all() as Pick<BusinessSummary, "id" | "name">[];
+  } finally {
+    db.close();
+  }
+}
+
+export function resolveBusinessId(businessId?: number): number {
+  if (businessId !== undefined && businessId > 0) {
+    return getBusinessSummary(businessId).id;
+  }
+
+  const businesses = listBusinesses();
+  if (businesses.length === 0) {
+    throw new Error("No businesses found. Run npm run seed first.");
+  }
+
+  return businesses[businesses.length - 1].id;
+}
+
 function gatherContext(businessId: number): BusinessContext {
   return {
     summary: getBusinessSummary(businessId),
